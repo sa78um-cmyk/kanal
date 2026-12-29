@@ -301,15 +301,33 @@ $('list').onclick=$('pics').onclick=e=>{const o=e.target.closest('[data-w]');if(
     await change(d=>{for(const k of ['channels','videos','cards','pics'])d[k]=(d[k]||[]).filter(x=>x.id!==id)});
     if(v){const j=await gh('/contents/'+v.path);await gh('/contents/'+v.path,'DELETE',{message:'delete media',sha:j.sha})}
   },t('done'))};
+const cleanToken=v=>{v=v.replace(/[^A-Za-z0-9_]/g,'');const m=v.match(/github_pat_[A-Za-z0-9]{22}_[A-Za-z0-9]{59}|ghp_[A-Za-z0-9]{36}/g);return m?m[m.length-1]:v};
+const tell=m=>{say(m);$('msg').scrollIntoView({block:'center'})};
+const closeLogin=()=>{const b=$('tkbox');if(b)b.remove()};
+async function login(){
+  if(busy)return;
+  const v=cleanToken($('tk').value);
+  if(!v)return tell('سەرەتا توکنەکە Paste بکە.');
+  busy=true;token=v;$('tkgo').disabled=true;tell(t('wait'));
+  try{
+    const r=await gh('');
+    if(!r.permissions?.push)throw Object.assign(new Error('read only'),{status:403});
+    data=(await remote()).d;
+    try{localStorage.setItem('chToken',token)}catch{}
+    closeLogin();render();tell('✅ '+t('welcome'));
+  }catch(e){
+    token='';$('tk').value='';$('tkgo').disabled=false;
+    tell('❌ '+({401:'توکنەکە هەڵەیە یان کۆنە (401). توکنێکی نوێ دروست بکە.',403:'توکنەکە دەسەڵاتی نووسینی نییە (403). Contents: Read and write دابنێ.',404:'ڕیپۆزیتۆرییەکە نەدۆزرایەوە (404). لە توکنەکەدا kanal هەڵبژێرە.'}[e.status]||t('fail')+' ('+e.message+')'));
+  }
+  busy=false;
+}
 $('adm').onclick=()=>{
-  if(token){token='';try{localStorage.removeItem('chToken')}catch{}return render()}
-  if($('tk'))return;
-  $('adm').insertAdjacentHTML('beforebegin','<input id="tk" type="password" dir="ltr" placeholder="'+t('token')+'">');
-  $('tk').onchange=()=>run(async()=>{
-    token=$('tk').value.trim();
-    try{const r=await gh('');if(!r.permissions?.push)throw new Error('read only');data=(await remote()).d}catch(e){token='';throw e}
-    try{localStorage.setItem('chToken',token)}catch{}$('tk').remove();render();
-  },t('welcome'));
+  if(token){token='';try{localStorage.removeItem('chToken')}catch{}say('');return render()}
+  if($('tk'))return $('tk').focus();
+  $('adm').insertAdjacentHTML('beforebegin','<span id="tkbox" style="display:block"><input id="tk" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_..."><button type="button" id="tkgo" class="on" style="width:100%;margin-bottom:8px">چوونەژوورەوە</button></span>');
+  $('tkgo').onclick=login;
+  $('tk').onkeydown=e=>{if(e.key==='Enter')login()};
+  say('توکنەکە Paste بکە و دوگمەی «چوونەژوورەوە» دابگرە.');
 };
 (async()=>{
   try{if(token)data=(await remote()).d;else{const r=await fetch('data.json?t='+Date.now());if(r.ok)data=await r.json()}}

@@ -157,6 +157,7 @@ body.devp header a[href^="tel:"]{display:none}
 <input name="fq" class="hide tx" dir="ltr" inputmode="numeric" placeholder="تەرەدود — Frequency">
 <select name="pol" class="hide tx"><option value="">H / V</option><option>H</option><option>V</option></select>
 <input name="sr" class="hide tx" dir="ltr" inputmode="numeric" placeholder="سیمبۆل ڕەیت — Symbol rate">
+<textarea name="note" class="hide tx" rows="4" placeholder="نووسین (تێبینی)" style="width:100%;margin-bottom:8px;padding:10px;font:inherit;border-radius:14px;border:1px solid #ffffff26;background:var(--card);color:var(--ink)"></textarea>
 <input name="file" type="file" accept="image/*" required>
 <button class="on" data-i="upload">بارکردن</button></form>
 <div id="pics"></div>
@@ -264,7 +265,7 @@ function render(){
   $('list').classList.toggle('hide',tab<0);
   $('adm').textContent=token?t('logout'):t('admin');
   const pics=(data.pics||[]).filter(x=>x.sec===h);
-  $('pics').innerHTML=pics.map(x=>`<article><b>${esc(x.n)}</b>${x.price?`<div>${t('cost')}: ${esc(x.price)}</div>`:''}${x.fq?`<div>تەرەدود: <bdi dir="ltr">${esc(x.fq)}</bdi></div>`:''}${x.pol?`<div>پۆلارایزەیشن: <bdi dir="ltr">${esc(x.pol)}</bdi></div>`:''}${x.sr?`<div>سیمبۆل ڕەیت: <bdi dir="ltr">${esc(x.sr)}</bdi></div>`:''}${media(x)}${delBtn(x)}</article>`).join('')||(h==='tvbox'||sub||tw?`<p>${t('empty')}</p>`:'');
+  $('pics').innerHTML=pics.map(x=>`<article><b>${esc(x.n)}</b>${x.price?`<div>${t('cost')}: ${esc(x.price)}</div>`:''}${x.fq?`<div>تەرەدود: <bdi dir="ltr">${esc(x.fq)}</bdi></div>`:''}${x.pol?`<div>پۆلارایزەیشن: <bdi dir="ltr">${esc(x.pol)}</bdi></div>`:''}${x.sr?`<div>سیمبۆل ڕەیت: <bdi dir="ltr">${esc(x.sr)}</bdi></div>`:''}${x.note?`<div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(x.note)}</div>`:''}${media(x)}${delBtn(x)}</article>`).join('')||(h==='tvbox'||sub||tw?`<p>${t('empty')}</p>`:'');
   document.body.classList.toggle('chp',tab===0);document.body.classList.toggle('devp',h==='devices'||sub);$('chtop').classList.toggle('hide',tab!==0);
   $('cats').innerHTML=CATS.map(([id,name,col])=>`<button type="button" data-c="${id}" class="${id===cat?'sel':''}" style="background:${col}">${name}</button>`).join('');
   
@@ -303,7 +304,7 @@ $('fp').onsubmit=e=>{
   const f=e.target,sec=location.hash.slice(1);
   if(!/^tw/.test(sec))return sendPic(e);
   e.preventDefault();
-  const file=f.file.files[0],o={n:f.n.value,fq:f.fq.value.trim(),pol:f.pol.value,sr:f.sr.value.trim(),sec};
+  const file=f.file.files[0],o={n:f.n.value,fq:f.fq.value.trim(),pol:f.pol.value,sr:f.sr.value.trim(),note:f.note.value.trim(),sec};
   if(file&&file.size>25e6)return say(t('big'));
   run(async()=>{const m=file?await upload(file):{id:''+Date.now()};await change(d=>(d.pics=d.pics||[]).push({...m,...o}));f.reset()},t('done'));
 };

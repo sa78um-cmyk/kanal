@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>وەستا طارق</title>
+<style>
+:root{--bg:#eef3f6;--card:#fff;--ink:#10222f;--mute:#546976;--sky:#0b4f6c;--sig:#f2b134;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1a23;--card:#152632;--ink:#e8f0f4;--mute:#9db2bf;--sky:#0b4f6c;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Naskh Arabic",system-ui,sans-serif;padding-bottom:40px}
+header{background:var(--sky);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 16px;border-bottom:5px solid var(--sig)}
+h1{margin:0;font-size:22px}main{max-width:600px;margin:auto;padding:12px}
+nav{display:flex;gap:8px;margin-bottom:12px}nav button{flex:1}
+button,input{font:inherit;border-radius:10px;padding:10px;border:1px solid var(--mute);background:var(--card);color:var(--ink)}
+button.on{background:var(--sig);color:#10222f;border-color:var(--sig);font-weight:700}
+input{width:100%;margin-bottom:8px}
+article{background:var(--card);border-radius:12px;padding:12px;margin-bottom:10px}
+.freq{direction:ltr;text-align:right;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+small{color:var(--mute)}video,article img{width:100%;border-radius:8px;background:#000}
+.hide{display:none}
+.w{animation:w 1.8s infinite}.w2{animation-delay:.3s}.w3{animation-delay:.6s}.d{animation:d 1s linear infinite}
+@keyframes w{0%,100%{opacity:.15}40%{opacity:1}}@keyframes d{to{stroke-dashoffset:-14}}
+@media(prefers-reduced-motion:reduce){.w,.d{animation:none}}
+</style>
+</head>
+<body>
+<header><h1>وەستا طارق</h1><div>کەناڵە ناوخۆیەکان</div><a href="tel:07504446998" style="color:#f2b134;font-weight:700;font-size:20px;text-decoration:none">📞 <bdi dir="ltr">07504446998</bdi></a><svg viewBox="0 0 320 130" role="img" aria-label="تاوەر و ماڵ" style="display:block;width:100%;max-width:420px;margin:8px auto 0" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M8 122H312"/>
+<path d="M40 122 60 30 80 122M46 96h28M52 68h16M46 96l22-28M74 96 52 68"/>
+<circle cx="60" cy="26" r="5" fill="#f2b134" stroke="none"/>
+<g stroke="#f2b134"><path class="w" d="M72 15q9 11 0 22"/><path class="w w2" d="M84 8q16 18 0 36"/><path class="w w3" d="M96 1q23 25 0 50"/></g>
+<path d="M200 122V78l45-28 45 28v44M232 122V96h26v26"/>
+<path d="M222 64V44"/><path d="M205 30q2 26 30 22z" fill="#fff"/><path d="m217 45-13 3"/><circle cx="202" cy="48" r="3" fill="#f2b134" stroke="none"/>
+<path class="d" d="M108 26Q160 14 196 46" stroke="#f2b134" stroke-dasharray="3 11"/>
+</svg>
+</header>
+<main>
+<article><b>کارتی جیهازە ناوخۆیەکان</b><br><a href="tel:07504446998" style="display:block;margin-top:8px;padding:10px;border-radius:10px;background:#f2b134;color:#10222f;font-weight:700;text-decoration:none;text-align:center">کارتی ١ ساڵی — داواکردن 📞</a><a href="tel:07504446998" style="display:block;margin-top:8px;padding:10px;border-radius:10px;background:#f2b134;color:#10222f;font-weight:700;text-decoration:none;text-align:center">کارتی ٦ مانگی — داواکردن 📞</a></article>
+<nav><button id="t0" class="on">کەناڵەکان</button><button id="t1">فێرکاری</button></nav>
+<input id="q" placeholder="گەڕان">
+<form id="fc" class="hide">
+<input name="n" placeholder="ناوی کەناڵ" required>
+<input name="s" placeholder="تەوەر (مانگی دەستکرد)">
+<input name="f" placeholder="تەرەدود" inputmode="numeric" required>
+<input name="p" placeholder="پۆلارایزەیشن H یان V">
+<input name="r" placeholder="سیمبۆل ڕەیت" inputmode="numeric">
+<button class="on">زیادکردنی کەناڵ</button></form>
+<form id="fv" class="hide">
+<input name="n" placeholder="ناونیشان" required>
+<input name="file" type="file" accept="image/*,video/*" required>
+<small>وێنە یان ڤیدیۆ (وا باشە MP4)، لە ٢٥MB کەمتر.</small><br>
+<button class="on">بارکردن</button></form>
+<div id="list"></div>
+<p><button id="adm">ئەدمین</button> <small id="msg" role="status"></small></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const owner=location.hostname.split('.')[0],repo=location.pathname.split('/').filter(x=>x&&!x.endsWith('.html'))[0]||owner+'.github.io';
+const API=`https://api.github.com/repos/${owner}/${repo}`;
+let token='';try{token=localStorage.getItem('chToken')||''}catch{}
+let data={channels:[],videos:[]},tab=0,busy=false;
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const say=t=>$('msg').textContent=t;
+async function gh(path,method='GET',body){
+  const r=await fetch(API+path,{method,cache:'no-store',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)});
+  if(!r.ok)throw Object.assign(new Error(r.status),{status:r.status});return r.json();
+}
+const enc=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+const dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function remote(){
+  try{const j=await gh('/contents/data.json');return{sha:j.sha,d:JSON.parse(dec(j.content))}}
+  catch(e){if(e.status===404)return{d:{channels:[],videos:[]}};throw e}
+}
+async function change(fn){
+  const {sha,d}=await remote();fn(d);
+  await gh('/contents/data.json','PUT',{message:'update',content:enc(JSON.stringify(d)),sha});
+  data=d;render();
+}
+function render(){
+  const q=$('q').value.toLowerCase();
+  $('t0').className=tab?'':'on';$('t1').className=tab?'on':'';
+  $('fc').classList.toggle('hide',!token||tab!==0);$('fv').classList.toggle('hide',!token||tab!==1);
+  $('adm').textContent=token?'دەرچوون':'ئەدمین';
+  const items=(tab?data.videos:data.channels).filter(x=>[x.n,x.s,x.f].join(' ').toLowerCase().includes(q));
+  $('list').innerHTML=items.map(x=>`<article><b>${esc(x.n)}</b>`+(tab
+    ?(/\.(jpe?g|png|gif|webp|heic)$/i.test(x.path)?`<img alt="${esc(x.n)}" src="${esc(x.path)}">`:`<video controls preload="metadata" src="${esc(x.path)}"></video>`)
+    :`<div class="freq">${esc(x.f)} ${esc(x.p)} ${esc(x.r)}</div><small>${esc(x.s)}</small>`)
+    +(token?`<div><button data-del="${x.id}">سڕینەوە</button></div>`:'')+'</article>').join('')||'<p>هێشتا هیچ شتێک زیاد نەکراوە.</p>';
+}
+async function run(job,done){
+  if(busy)return;busy=true;say('چاوەڕێ بکە…');
+  try{await job();say(done)}catch(e){say('سەرنەکەوت ('+e.message+'). ئینتەرنێت و توکن بپشکنە.')}
+  busy=false;
+}
+$('t0').onclick=()=>{tab=0;render()};$('t1').onclick=()=>{tab=1;render()};$('q').oninput=render;
+$('fc').onsubmit=e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f));
+  run(async()=>{await change(d=>d.channels.push({...o,id:''+Date.now()}));f.reset()},'کەناڵ زیادکرا')};
+$('fv').onsubmit=e=>{e.preventDefault();const f=e.target,file=f.file.files[0],n=f.n.value;
+  if(file.size>25e6)return say('فایلەکە لە ٢٥MB گەورەترە، بچووکی بکەرەوە.');
+  run(async()=>{
+    const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(file)});
+    const id=''+Date.now(),path=`media/${id}.${file.type.startsWith('image/')?(file.type.split('/')[1]):'mp4'}`;
+    await gh('/contents/'+path,'PUT',{message:'add media',content:b64});
+    await change(d=>d.videos.push({id,n,path}));f.reset();
+  },'بارکرا. ١ تا ٣ خولەک دەخایەنێت تا دەربکەوێت.')};
+$('list').onclick=e=>{const id=e.target.dataset.del;if(!id)return;
+  if(e.target.textContent!=='دڵنیام، بیسڕەوە'){e.target.textContent='دڵنیام، بیسڕەوە';return}
+  run(async()=>{
+    const v=data.videos.find(x=>x.id===id);
+    await change(d=>{d.channels=d.channels.filter(x=>x.id!==id);d.videos=d.videos.filter(x=>x.id!==id)});
+    if(v){const j=await gh('/contents/'+v.path);await gh('/contents/'+v.path,'DELETE',{message:'delete media',sha:j.sha})}
+  },'سڕایەوە')};
+$('adm').onclick=()=>{
+  if(token){token='';try{localStorage.removeItem('chToken')}catch{}return render()}
+  if($('tk'))return;
+  $('adm').insertAdjacentHTML('beforebegin','<input id="tk" type="password" dir="ltr" placeholder="توکن دابنێ و Enter دابگرە">');
+  $('tk').onchange=()=>run(async()=>{
+    token=$('tk').value.trim();
+    try{const r=await gh('');if(!r.permissions?.push)throw new Error('read only');data=(await remote()).d}catch(e){token='';throw e}
+    try{localStorage.setItem('chToken',token)}catch{}$('tk').remove();render();
+  },'بەخێربێیت');
+};
+(async()=>{
+  try{if(token)data=(await remote()).d;else{const r=await fetch('data.json?t='+Date.now());if(r.ok)data=await r.json()}}
+  catch{say('زانیارییەکان نەهاتن، ئینتەرنێت بپشکنە.')}
+  render();
+})();
+</script>
+</body>
+</html>

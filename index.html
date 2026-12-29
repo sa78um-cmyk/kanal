@@ -255,7 +255,7 @@ const cardName=v=>v===T.c6[0]?t('c6'):v===T.c1[0]?t('c1'):v;
 const LIVE=[
   {n:'beIN SPORTS (TOD) ↗',c:'sp',w:'https://www.todtv.com.tr'},
   {n:'TRT Spor Yıldız',c:'sp',u:'https://tv-trtspor2.medya.trt.com.tr/master.m3u8',ext:1},
-  ...['MBC 1','MBC 2','MBC 4','MBC Action','MBC Drama','MBC Iraq'].map(n=>({n:n+' ↗',c:'ar',w:'https://shahid.mbc.net'})),
+  ...[['MBC 1','CiA3plN'],['MBC 2','n9mSHuP'],['MBC 4','BcXASJp'],['MBC Action','OWZAghw'],['MBC Drama','g5PWnqp'],['MBC Iraq','D0LxiPE']].map(([n,i])=>({n:n+' ↗',c:'ar',w:'https://shahid.mbc.net',logo:`https://i.imgur.com/${i}.png`})),
   {n:'KurdMax ↗',c:'ku',w:'https://www.kurdmax.tv/live-stream'},
   {n:'KurdMax Show ↗',c:'ku',w:'https://www.kurdmaxshow.tv'},
   {n:'AVA TV',c:'ku',u:'https://hlspackager.akamaized.net/live/DB/AVA_TV/HLS/AVA_TV-avc1_2500000=10002,mp4a_128000=20000.m3u8'},
@@ -276,6 +276,32 @@ const LIVE=[
   {n:'Sky News عربية',c:'ar',u:'https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8'},
   {n:'العراقية',c:'ar',u:'https://imn-live.esite-lab.com/hls/iraqia-general.m3u8'},
   {n:'Al Iraqia Sport',c:'sp',u:'https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8'},
+  {n:'IRIB TV1',c:'fa',u:'https://ncdn.telewebion.ir/tv1/live/playlist.m3u8'},
+  {n:'IRIB TV2',c:'fa',u:'https://ncdn.telewebion.ir/tv2/live/playlist.m3u8'},
+  {n:'IRIB TV3',c:'fa',u:'https://ncdn.telewebion.ir/tv3/live/playlist.m3u8'},
+  {n:'Nasim',c:'fa',u:'https://ncdn.telewebion.ir/nasim/live/playlist.m3u8',logo:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Nasim_TV_logo.svg/960px-Nasim_TV_logo.svg.png'},
+  {n:'Namayesh',c:'fa',u:'https://ncdn.telewebion.ir/namayesh/live/playlist.m3u8',logo:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Namayesh_TV_logo.svg/960px-Namayesh_TV_logo.svg.png'},
+  {n:'Mostanad',c:'fa',u:'https://ncdn.telewebion.ir/mostanad/live/playlist.m3u8',logo:'https://upload.wikimedia.org/wikipedia/fa/8/89/Mostanad-tv.png'},
+  {n:'Pooya',c:'fa',u:'https://ncdn.telewebion.ir/pooya/live/playlist.m3u8',logo:'https://upload.wikimedia.org/wikipedia/fa/5/5a/POOYA_tv_2.png'},
+  {n:'iFilm فارسی',c:'fa',u:'https://live.presstv.co.uk/hls/ifilmfa.m3u8',logo:'https://upload.wikimedia.org/wikipedia/commons/b/b9/IFILM.png'},
+  {n:'AVA Family',c:'fa',u:'https://familyhls.avatv.live/hls/stream.m3u8'},
+  {n:'Mihan TV',c:'fa',u:'https://iptv.mihantv.com/mihantv/playlist.m3u8',logo:'https://i.imgur.com/XEMsM7w.png'},
+  {n:'GEM TV ↗',c:'fa',w:'https://gemgroup.tv',logo:'https://www.google.com/s2/favicons?domain=gemgroup.tv&sz=128'},
+  {n:'IRIB TV4',c:'fa',u:'https://ncdn.telewebion.ir/tv4/live/playlist.m3u8'},
+  {n:'IRIB TV5',c:'fa',u:'https://ncdn.telewebion.ir/tv5/live/playlist.m3u8'},
+  {n:'IRIB Varzesh',c:'fa',u:'https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8'},
+  {n:'Amouzesh',c:'fa',u:'https://ncdn.telewebion.ir/amouzesh/live/playlist.m3u8'},
+  {n:'Ofogh',c:'fa',u:'https://ncdn.telewebion.ir/ofogh/live/playlist.m3u8'},
+  {n:'Tamasha',c:'fa',u:'https://ncdn.telewebion.ir/tamasha/live/playlist.m3u8'},
+  {n:'Shoma',c:'fa',u:'https://ncdn.telewebion.ir/shoma/live/playlist.m3u8'},
+  {n:'Salamat',c:'fa',u:'https://ncdn.telewebion.ir/salamat/live/playlist.m3u8'},
+  {n:'Omid',c:'fa',u:'https://ncdn.telewebion.ir/omid/live/playlist.m3u8'},
+  {n:'IRIB Quran',c:'fa',u:'https://ncdn.telewebion.ir/quran/live/playlist.m3u8'},
+  {n:'SNN TV',c:'fa',u:'https://live2.snn.ir/hls/snn2_hd720/index.m3u8'},
+  {n:'TBN Nejat TV',c:'fa',u:'https://hls.nejat.live/hls/stream.m3u8'},
+  {n:'YourTime TV',c:'fa',u:'https://hls.yourtime.live/hls/stream.m3u8'},
+  {n:'Payvand TV',c:'fa',u:'https://uni6rtmp.tulix.tv/ucur1/Payvand/playlist.m3u8'},
+  {n:'National Iranian Congress TV',c:'fa',u:'https://tv.iraniancongress.com/stream/tv.m3u8'},
   {n:'IRINN',c:'fa',u:'https://ncdn.telewebion.ir/irinn/live/playlist.m3u8'},
   {n:'Iran International',c:'fa',u:'https://hlspackager.akamaized.net/live/DB/IRAN_INTERNATIONAL/HLS/IRAN_INTERNATIONAL.m3u8'},
   {n:'IRIB Varzesh',c:'sp',u:'https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8'},
@@ -333,7 +359,7 @@ function pump(){
 }
 function check(u){if(u in alive)return;alive[u]=null;queue.push(u);pump()}
 async function more(){
-  for(const [file,c] of [['languages/kur','ku'],['languages/tur','tr'],['countries/tr','tr'],['languages/ara','ar'],['categories/sports','sp']]){
+  for(const [file,c] of [['languages/kur','ku'],['languages/tur','tr'],['countries/tr','tr'],['languages/ara','ar'],['languages/fas','fa'],['categories/sports','sp']]){
     try{
       const r=await fetch(`https://iptv-org.github.io/iptv/${file}.m3u`);if(!r.ok)continue;
       let info;
@@ -342,7 +368,7 @@ async function more(){
         if(l.startsWith('#EXTINF'))info={n:l.slice(l.lastIndexOf('",')+2).replace(/\s*[\(\[].*$/,'').trim(),logo:(l.match(/tvg-logo="([^"]*)"/)||[])[1]};
         else if(l&&l[0]!=='#'&&info){
           const n=info.n.toLowerCase();
-          if(l.startsWith('https://')&&n&&!/bein|\bs ?sport\b|\bssc\b|tivibu|arena ?sport|sky ?sport|\bespn\b|eurosport|\bdazn\b|super ?sport|sport ?klub|nova ?sport|canal\+|premier ?league/.test(n)&&!LIVE.some(x=>x.u===l||x.n.toLowerCase()===n))LIVE.push({n:info.n,c:c==='tr'&&/spor|sport/i.test(info.n)?'sp':c,u:l,logo:info.logo,ext:1,t:c==='tr'});
+          if(l.startsWith('https://')&&n&&!/\bgem\b|persiana|bein|\bs ?sport\b|\bssc\b|tivibu|arena ?sport|sky ?sport|\bespn\b|eurosport|\bdazn\b|super ?sport|sport ?klub|nova ?sport|canal\+|premier ?league/.test(n)&&!LIVE.some(x=>x.u===l||x.n.toLowerCase()===n))LIVE.push({n:info.n,c:c==='tr'&&/spor|sport/i.test(info.n)?'sp':c,u:l,logo:info.logo,ext:1,t:c==='tr'});
           info=null;
         }
       }
@@ -416,6 +442,7 @@ addEventListener('hashchange',()=>{closeLogin();stop();say('');render();scrollTo
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch{}applyLang()});
 applyLang();more();
 $('fs').onclick=()=>document.body.classList.toggle('full');
+matchMedia('(orientation:landscape)').addEventListener('change',e=>document.body.classList.toggle('full',e.matches&&!$('player').classList.contains('hide')));
 $('fk').onsubmit=e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f));
   run(async()=>{await change(d=>(d.cards=d.cards||[]).push({...o,id:''+Date.now()}));f.reset()},t('done'))};
 $('fc').onsubmit=e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f));

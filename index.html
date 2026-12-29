@@ -131,6 +131,14 @@ body.chp #player.hide{display:none}
 #list .row .ch .box img.logo{width:100%;height:100%;object-fit:contain}
 #list .row .box:has(span.logo)::after{content:attr(data-n);font-weight:700;font-size:17px;direction:ltr}
 #list .row .ch>b{display:block;font-size:13px;margin-top:6px;text-align:center}
+#fs{order:3;width:100%;border:0;border-radius:0;background:#e9bd5b;color:#10222f;font-weight:700}
+body.full{overflow:hidden}
+body.full #player{position:fixed!important;z-index:30!important;top:50%!important;left:50%!important;width:100vh!important;height:100vw!important;margin:0!important;transform:translate(-50%,-50%) rotate(90deg);background:#000}
+body.full #tv{width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:contain}
+body.full #pname{display:none!important}
+body.full #fs{position:absolute;top:10px;right:10px;width:48px;height:48px;padding:0;font-size:0;border-radius:50%;background:#0009;color:#fff}
+body.full #fs::after{content:"✕";font-size:22px}
+@media(orientation:landscape){body.full #player{width:100vw!important;height:100vh!important;transform:translate(-50%,-50%)}}
 </style>
 </head>
 <body>
@@ -167,7 +175,7 @@ body.chp #player.hide{display:none}
 <h2 id="twh" class="hide" dir="ltr" style="text-align:center;color:var(--sig)"></h2>
 <article id="order" class="hide"><b data-i="cardTitle">کارت</b><br><a href="tel:07504446998" style="display:block;margin-top:8px;padding:10px;border-radius:10px;background:#f2b134;color:#10222f;font-weight:700;text-decoration:none;text-align:center"><span data-i="order1">کارتی ١ ساڵی — داواکردن</span> 📞</a><a href="tel:07504446998" style="display:block;margin-top:8px;padding:10px;border-radius:10px;background:#f2b134;color:#10222f;font-weight:700;text-decoration:none;text-align:center"><span data-i="order6">کارتی ٦ مانگی — داواکردن</span> 📞</a></article>
 
-<div id="player" class="hide"><b id="pname"></b><video id="tv" controls autoplay playsinline></video></div>
+<div id="player" class="hide"><b id="pname"></b><video id="tv" controls autoplay playsinline></video><button type="button" id="fs" aria-label="گەورەکردن">⛶ گەورەکردن</button></div>
 <div id="chtop" class="hide"><h2>TARIQ SAT</h2><div id="cats"></div></div>
 <form id="fc" class="hide">
 <input name="n" placeholder="ناوی کەناڵ" data-p="chName" required>
@@ -245,6 +253,7 @@ const media=x=>!x.yt&&!x.path?'':x.yt?`<iframe src="https://www.youtube-nocookie
 const delBtn=x=>token?`<div><button data-del="${x.id}">${t('del')}</button></div>`:'';
 const cardName=v=>v===T.c6[0]?t('c6'):v===T.c1[0]?t('c1'):v;
 const LIVE=[
+  {n:'beIN SPORTS (TOD) ↗',c:'sp',w:'https://www.todtv.com.tr'},
   {n:'TRT Spor Yıldız',c:'sp',u:'https://tv-trtspor2.medya.trt.com.tr/master.m3u8',ext:1},
   ...['MBC 1','MBC 2','MBC 4','MBC Action','MBC Drama','MBC Iraq'].map(n=>({n:n+' ↗',c:'ar',w:'https://shahid.mbc.net'})),
   {n:'KurdMax ↗',c:'ku',w:'https://www.kurdmax.tv/live-stream'},
@@ -296,7 +305,7 @@ const logoOf=x=>{const c=esc(String(x.n||'?').trim().charAt(0)),src=x.logo||OWN[
   const f=SITE[x.n]?`https://www.google.com/s2/favicons?domain=${SITE[x.n]}&sz=128`:'';
   return src?`<img class="logo" alt="" data-c="${c}" data-f="${esc(f)}" src="${esc(src)}" onerror="if(this.dataset.f&&this.src!==this.dataset.f){this.src=this.dataset.f;return}const s=document.createElement('span');s.className='logo';s.textContent=this.dataset.c;this.replaceWith(s)">`:`<span class="logo">${c}</span>`};
 let hls;
-function stop(){playing='';if(hls){hls.destroy();hls=null}const v=$('tv');v.pause();v.removeAttribute('src');v.load();$('player').classList.add('hide')}
+function stop(){playing='';document.body.classList.remove('full');if(hls){hls.destroy();hls=null}const v=$('tv');v.pause();v.removeAttribute('src');v.load();$('player').classList.add('hide')}
 function play(url,name){
   stop();document.querySelectorAll('.ch').forEach(e=>e.classList.toggle('on',e.dataset.u===url));const v=$('tv'),bad=()=>{say(t('off'));alive[url]=false;stop();render()};
   say('');playing=url;const row=[...document.querySelectorAll('.ch')].find(e=>e.dataset.u===url);
@@ -324,7 +333,7 @@ function pump(){
 }
 function check(u){if(u in alive)return;alive[u]=null;queue.push(u);pump()}
 async function more(){
-  for(const [file,c] of [['languages/kur','ku'],['languages/tur','tr'],['countries/tr','tr'],['languages/ara','ar']]){
+  for(const [file,c] of [['languages/kur','ku'],['languages/tur','tr'],['countries/tr','tr'],['languages/ara','ar'],['categories/sports','sp']]){
     try{
       const r=await fetch(`https://iptv-org.github.io/iptv/${file}.m3u`);if(!r.ok)continue;
       let info;
@@ -333,7 +342,7 @@ async function more(){
         if(l.startsWith('#EXTINF'))info={n:l.slice(l.lastIndexOf('",')+2).replace(/\s*[\(\[].*$/,'').trim(),logo:(l.match(/tvg-logo="([^"]*)"/)||[])[1]};
         else if(l&&l[0]!=='#'&&info){
           const n=info.n.toLowerCase();
-          if(l.startsWith('https://')&&n&&!LIVE.some(x=>x.u===l||x.n.toLowerCase()===n))LIVE.push({n:info.n,c:c==='tr'&&/spor|sport/i.test(info.n)?'sp':c,u:l,logo:info.logo,ext:1});
+          if(l.startsWith('https://')&&n&&!/bein|\bs ?sport\b|\bssc\b|tivibu|arena ?sport|sky ?sport|\bespn\b|eurosport|\bdazn\b|super ?sport|sport ?klub|nova ?sport|canal\+|premier ?league/.test(n)&&!LIVE.some(x=>x.u===l||x.n.toLowerCase()===n))LIVE.push({n:info.n,c:c==='tr'&&/spor|sport/i.test(info.n)?'sp':c,u:l,logo:info.logo,ext:1,t:c==='tr'});
           info=null;
         }
       }
@@ -368,7 +377,7 @@ function render(){
     if(cat!=='ku'&&cat!=='tr')items=items.filter(x=>x.u||x.w);
     if(canProbe()){const l=items.filter(must);l.forEach(x=>check(x.u));waiting=l.some(x=>alive[x.u]===null);items=items.filter(x=>!must(x)||alive[x.u])}
   }
-  if(tab===0){const top=['Rudaw','Kurdistan 24','AVA TV','KurdSat','Channel 8'],rank=x=>x.n.startsWith('MBC')?-1:x.w?99:top.includes(x.n)?top.indexOf(x.n):50;items.sort((a,b)=>rank(a)-rank(b))}
+  if(tab===0){const top=['Rudaw','Kurdistan 24','AVA TV','KurdSat','Channel 8'],rank=x=>/^(MBC|beIN)/.test(x.n)?-1:x.w?99:top.includes(x.n)?top.indexOf(x.n):50;items.sort((a,b)=>rank(a)-rank(b))}
   if(tab===0&&onlyFav)items=items.filter(x=>favs.includes(x.id||x.n));
   $('list').innerHTML=(tab===0?`<div class="count"><span>${t('count')}: ${items.length}${waiting?' ⏳':''}</span><button type="button" data-only aria-label="bookmarks" aria-pressed="${onlyFav}">${BM(onlyFav)}</button></div>`:'')+(items.map((x,i)=>tab===0
     ?`<article class="ch${x.u&&x.u===playing?' on':''}"${x.w?` data-w="${esc(x.w)}" role="button" tabindex="0"`:''}${x.u?` data-u="${esc(x.u)}" data-name="${esc(x.n)}" role="button" tabindex="0"`:''}><span class="no">${i+1}</span>${logoOf(x)}<div class="info"><b>${esc(x.n)}</b><small dir="ltr">${esc([x.s,x.f,x.p,x.r].filter(Boolean).join(' • '))}</small></div><button type="button" class="bm" data-fav="${esc(x.id||x.n)}" aria-label="bookmark">${BM(favs.includes(x.id||x.n))}</button>`+(x.id?delBtn(x):'')+'</article>'
@@ -381,7 +390,7 @@ function tiles(){
   $('list').innerHTML=CATS.map(([id,name])=>{
     let l=[...LIVE,...data.channels].filter(x=>(x.c||'ku')===id);
     if(id!=='ku'&&id!=='tr'){l=l.filter(x=>x.u);if(canProbe()){l.forEach(x=>check(x.u));l=l.filter(x=>alive[x.u])}}
-    const top=['Rudaw','Kurdistan 24','AVA TV','KurdSat','Channel 8'],rank=x=>x.n.startsWith('MBC')?-1:x.w?99:top.includes(x.n)?top.indexOf(x.n):50;l.sort((a,b)=>rank(a)-rank(b));
+    const top=['Rudaw','Kurdistan 24','AVA TV','KurdSat','Channel 8'],rank=x=>/^(MBC|beIN)/.test(x.n)?-1:x.w?99:top.includes(x.n)?top.indexOf(x.n):50;l.sort((a,b)=>rank(a)-rank(b));
     return l.length?`<h3 class="sec">${name} <small>${l.length}</small></h3><div class="row">`+l.map(x=>`<article class="ch${x.u&&x.u===playing?' on':''}" role="button" tabindex="0"${x.w?` data-w="${esc(x.w)}"`:''}${x.u?` data-u="${esc(x.u)}" data-name="${esc(x.n)}"`:''}><div class="box" data-n="${esc(x.n)}">${logoOf(x)}</div><b>${esc(x.n)}</b>${x.id?delBtn(x):''}</article>`).join('')+'</div>':'';
   }).join('');
 }
@@ -406,6 +415,7 @@ $('ref').onclick=async()=>{
 addEventListener('hashchange',()=>{closeLogin();stop();say('');render();scrollTo(0,0)});
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch{}applyLang()});
 applyLang();more();
+$('fs').onclick=()=>document.body.classList.toggle('full');
 $('fk').onsubmit=e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f));
   run(async()=>{await change(d=>(d.cards=d.cards||[]).push({...o,id:''+Date.now()}));f.reset()},t('done'))};
 $('fc').onsubmit=e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f));

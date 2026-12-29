@@ -137,7 +137,8 @@ body.devp header a[href^="tel:"]{display:none}
 <button class="on" data-i="addCh">زیادکردنی کەناڵ</button></form>
 <form id="fv" class="hide">
 <input name="n" placeholder="ناونیشان" data-p="title" required>
-<input name="file" type="file" accept="image/*,video/*" required>
+<input name="yt" type="url" dir="ltr" placeholder="لینکی YouTube">
+<input name="file" type="file" accept="image/*,video/*">
 <small data-i="hint">وێنە یان ڤیدیۆ (وا باشە MP4)، لە ٢٥MB کەمتر.</small><br>
 <button class="on" data-i="upload">بارکردن</button></form>
 <form id="fk" class="hide">
@@ -192,7 +193,8 @@ function applyLang(){
   document.querySelectorAll('[data-l]').forEach(e=>e.className=e.dataset.l===lang?'on':'');
   say('');render();
 }
-const media=x=>/\.(jpe?g|png|gif|webp|heic)$/i.test(x.path)?`<img alt="${esc(x.n)}" src="${esc(x.path)}">`:`<video controls preload="metadata" src="${esc(x.path)}"></video>`;
+const ytId=u=>(String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|live\/|embed\/))([A-Za-z0-9_-]{11})/)||[])[1];
+const media=x=>x.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${esc(x.yt)}" title="${esc(x.n)}" style="width:100%;aspect-ratio:16/9;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><a href="https://youtu.be/${esc(x.yt)}" target="_blank" rel="noopener" style="display:block;color:var(--sig);text-align:center">▶ کردنەوە لە YouTube</a>`:/\.(jpe?g|png|gif|webp|heic)$/i.test(x.path)?`<img alt="${esc(x.n)}" src="${esc(x.path)}">`:`<video controls preload="metadata" src="${esc(x.path)}"></video>`;
 const delBtn=x=>token?`<div><button data-del="${x.id}">${t('del')}</button></div>`:'';
 const cardName=v=>v===T.c6[0]?t('c6'):v===T.c1[0]?t('c1'):v;
 const LIVE=[
@@ -291,6 +293,14 @@ const sendFile=(form,save)=>form.onsubmit=e=>{e.preventDefault();const f=e.targe
   if(file.size>25e6)return say(t('big'));
   run(async()=>{const m=await upload(file);await change(d=>save(d,{...m,n,...(f.price&&/^dev/.test(sec)?{price:f.price.value}:{})},sec));f.reset()},t('done'))};
 sendFile($('fv'),(d,x)=>d.videos.push(x));
+const sendVideoFile=$('fv').onsubmit;
+$('fv').onsubmit=e=>{
+  e.preventDefault();const f=e.target,link=f.yt.value.trim();
+  if(!link){if(!f.file.files[0])return say('لینکی YouTube یان فایلێک دابنێ.');return sendVideoFile(e)}
+  const yt=ytId(link),n=f.n.value;
+  if(!yt)return say('ئەم لینکە لینکی ڤیدیۆی YouTube نییە.');
+  run(async()=>{await change(d=>d.videos.push({id:''+Date.now(),n,yt}));f.reset()},t('done'));
+};
 sendFile($('fp'),(d,x,sec)=>(d.pics=d.pics||[]).push({...x,sec}));
 $('cats').onclick=e=>{const c=e.target.dataset.c;if(c){cat=c;stop();say('');render()}};
 $('list').onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.w){location.href=e.target.dataset.w;return}if(e.key==='Enter'&&e.target.dataset.u)play(e.target.dataset.u,e.target.dataset.name)};
@@ -299,7 +309,7 @@ $('list').onclick=$('pics').onclick=e=>{const o=e.target.closest('[data-w]');if(
   run(async()=>{
     const v=[...data.videos,...(data.pics||[])].find(x=>x.id===id);
     await change(d=>{for(const k of ['channels','videos','cards','pics'])d[k]=(d[k]||[]).filter(x=>x.id!==id)});
-    if(v){const j=await gh('/contents/'+v.path);await gh('/contents/'+v.path,'DELETE',{message:'delete media',sha:j.sha})}
+    if(v&&v.path){const j=await gh('/contents/'+v.path);await gh('/contents/'+v.path,'DELETE',{message:'delete media',sha:j.sha})}
   },t('done'))};
 const cleanToken=v=>{v=v.replace(/[^A-Za-z0-9_]/g,'');const m=v.match(/github_pat_[A-Za-z0-9]{22}_[A-Za-z0-9]{59}|ghp_[A-Za-z0-9]{36}/g);return m?m[m.length-1]:v};
 const tell=m=>{say(m);$('msg').scrollIntoView({block:'center'})};

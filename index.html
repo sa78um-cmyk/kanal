@@ -139,6 +139,7 @@ body.full #pname{display:none!important}
 body.full #fs{position:absolute;top:10px;right:10px;width:48px;height:48px;padding:0;font-size:0;border-radius:50%;background:#0009;color:#fff}
 body.full #fs::after{content:"✕";font-size:22px}
 @media(orientation:landscape){body.full #player{width:100vw!important;height:100vh!important;transform:translate(-50%,-50%)}}
+#list .ch{touch-action:pan-y}
 </style>
 </head>
 <body>
@@ -210,6 +211,7 @@ body.full #fs::after{content:"✕";font-size:22px}
 <button class="on" data-i="upload">بارکردن</button></form>
 <datalist id="ctypes"><option value="کارتی ٣ مانگی"><option value="کارتی ٦ مانگی"><option value="کارتی ١ ساڵی"></datalist>
 <div id="pics"></div>
+<input id="q" type="search" class="hide" placeholder="ناوی کەناڵ بنووسە…" aria-label="گەڕان" autocomplete="off">
 <div id="list"></div>
 <p><button id="adm">ئەدمین</button> <small id="msg" role="status"></small></p>
 </main>
@@ -253,7 +255,6 @@ const media=x=>!x.yt&&!x.path?'':x.yt?`<iframe src="https://www.youtube-nocookie
 const delBtn=x=>token?`<div><button data-del="${x.id}">${t('del')}</button></div>`:'';
 const cardName=v=>v===T.c6[0]?t('c6'):v===T.c1[0]?t('c1'):v;
 const LIVE=[
-  {n:'beIN SPORTS (TOD) ↗',c:'sp',w:'https://www.todtv.com.tr'},
   {n:'TRT Spor Yıldız',c:'sp',u:'https://tv-trtspor2.medya.trt.com.tr/master.m3u8',ext:1},
   ...[['MBC 1','CiA3plN'],['MBC 2','n9mSHuP'],['MBC 4','BcXASJp'],['MBC Action','OWZAghw'],['MBC Drama','g5PWnqp'],['MBC Iraq','D0LxiPE']].map(([n,i])=>({n:n+' ↗',c:'ar',w:'https://shahid.mbc.net',logo:`https://i.imgur.com/${i}.png`})),
   {n:'KurdMax ↗',c:'ku',w:'https://www.kurdmax.tv/live-stream'},
@@ -376,6 +377,11 @@ async function more(){
     }catch{}
   }
 }
+const key=x=>x.id||x.n;
+let qCat='',pick=null,hold,held=false,mine={};try{mine=JSON.parse(localStorage.getItem('myOrder'))||{}}catch{}
+function byOrder(l){const o=(!token&&mine[cat])||(data.order||{})[cat]||[],r=x=>{const i=o.indexOf(key(x));return i<0?o.length:i};return l.sort((a,b)=>r(a)-r(b))}
+const admBtns=()=>'';
+function find(){const v=$('q').value.trim().toLowerCase();document.querySelectorAll('#list .ch').forEach(e=>{const b=e.querySelector('b');e.style.display=!v||b.textContent.toLowerCase().includes(v)?'':'none'})}
 function render(){
   const h=location.hash.slice(1);
   const tab={channels:0,learn:1,cards:2}[h]??-1;
@@ -404,13 +410,17 @@ function render(){
     if(canProbe()){const l=items.filter(must);l.forEach(x=>check(x.u));waiting=l.some(x=>alive[x.u]===null);items=items.filter(x=>!must(x)||alive[x.u])}
   }
   if(tab===0){const top=['Rudaw','Kurdistan 24','AVA TV','KurdSat','Channel 8'],rank=x=>/^(MBC|beIN)/.test(x.n)?-1:x.w?99:top.includes(x.n)?top.indexOf(x.n):50;items.sort((a,b)=>rank(a)-rank(b))}
+  if(tab===0){const hd=data.hidden||[];items=byOrder(items.filter(x=>!hd.includes(key(x))))}
   if(tab===0&&onlyFav)items=items.filter(x=>favs.includes(x.id||x.n));
-  $('list').innerHTML=(tab===0?`<div class="count"><span>${t('count')}: ${items.length}${waiting?' ⏳':''}</span><button type="button" data-only aria-label="bookmarks" aria-pressed="${onlyFav}">${BM(onlyFav)}</button></div>`:'')+(items.map((x,i)=>tab===0
-    ?`<article class="ch${x.u&&x.u===playing?' on':''}"${x.w?` data-w="${esc(x.w)}" role="button" tabindex="0"`:''}${x.u?` data-u="${esc(x.u)}" data-name="${esc(x.n)}" role="button" tabindex="0"`:''}><span class="no">${i+1}</span>${logoOf(x)}<div class="info"><b>${esc(x.n)}</b><small dir="ltr">${esc([x.s,x.f,x.p,x.r].filter(Boolean).join(' • '))}</small></div><button type="button" class="bm" data-fav="${esc(x.id||x.n)}" aria-label="bookmark">${BM(favs.includes(x.id||x.n))}</button>`+(x.id?delBtn(x):'')+'</article>'
+  $('list').innerHTML=(tab===0?`<div class="count"><span>${t('count')}: ${items.length}${waiting?' ⏳':''}</span><button type="button" data-find aria-label="گەڕان" style="display:flex;background:none;border:0;font-size:22px;margin-inline:auto 0;padding:4px 14px">🔍</button><button type="button" data-only aria-label="bookmarks" aria-pressed="${onlyFav}">${BM(onlyFav)}</button></div>`:'')+(items.map((x,i)=>tab===0
+    ?`<article data-k="${esc(key(x))}" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none" class="ch${x.u&&x.u===playing?' on':''}"${x.w?` data-w="${esc(x.w)}" role="button" tabindex="0"`:''}${x.u?` data-u="${esc(x.u)}" data-name="${esc(x.n)}" role="button" tabindex="0"`:''}><span class="no">${i+1}</span>${logoOf(x)}<div class="info"><b>${esc(x.n)}</b><small dir="ltr">${esc([x.s,x.f,x.p,x.r].filter(Boolean).join(' • '))}</small></div><button type="button" class="bm" data-fav="${esc(x.id||x.n)}" aria-label="bookmark">${BM(favs.includes(x.id||x.n))}</button>`+(x.id?delBtn(x):'')+admBtns(x)+'</article>'
     :`<article><b>${esc(x.n)}</b>`+(tab===2
     ?`<div>${esc(x.s)}</div><div>${esc(cardName(x.f))} ${esc(x.p)}</div>`
     :media(x))
     +(x.id?delBtn(x):'')+'</article>').join('')||`<p>${t('empty')}</p>`);
+  if(tab===0&&token){const n=[...LIVE,...data.channels].filter(x=>(x.c||'ku')===cat&&(data.hidden||[]).includes(key(x))).length;if(n)$('list').insertAdjacentHTML('beforeend',`<button type="button" data-back style="display:block;width:100%">گەڕاندنەوەی ڕەشکراوەکان (${n})</button>`)}
+  if(tab!==0||cat!==qCat){$('q').value='';$('q').classList.add('hide');qCat=cat}
+  find();
 }
 function tiles(){
   $('list').innerHTML=CATS.map(([id,name])=>{
@@ -441,6 +451,52 @@ $('ref').onclick=async()=>{
 addEventListener('hashchange',()=>{closeLogin();stop();say('');render();scrollTo(0,0)});
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch{}applyLang()});
 applyLang();more();
+$('q').oninput=find;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-find],[data-back]');if(!b)return;
+  e.stopPropagation();e.preventDefault();
+  const d0=b.dataset;
+  if('find' in d0){const q=$('q'),open=q.classList.toggle('hide');if(open){q.value='';find()}else q.focus();return}
+  if(!token||busy)return;
+  const c=cat;run(()=>change(d=>{const k=[...LIVE,...d.channels].filter(x=>(x.c||'ku')===c).map(key);d.hidden=(d.hidden||[]).filter(h=>!k.includes(h))}),t('done'));
+},true);
+function moveTo(a,n){
+  const ids=[...document.querySelectorAll('#list .ch')].map(e=>e.dataset.k),target=ids[Math.min(Math.max(n,1),ids.length)-1],c=cat;
+  const put=d=>{
+    const top=['Rudaw','Kurdistan 24','AVA TV','KurdSat','Channel 8'],r=x=>/^(MBC|beIN)/.test(x.n)?-1:x.w?99:top.includes(x.n)?top.indexOf(x.n):50;
+    d.order=d.order||{};const old=d.order[c]||[],pos=k=>{const i=old.indexOf(k);return i<0?old.length:i};
+    const l=[...new Set([...LIVE,...d.channels].filter(x=>(x.c||'ku')===c).sort((p,q)=>r(p)-r(q)).sort((p,q)=>pos(key(p))-pos(key(q))).map(key))];
+    const i=l.indexOf(a),j=l.indexOf(target);if(i<0||j<0)return;l.splice(i,1);l.splice(j,0,a);d.order[c]=l;
+  };
+  if(token)run(()=>change(put),t('done'));
+  else{const d={channels:data.channels,order:{...data.order,...mine}};put(d);if(d.order[c])mine[c]=d.order[c];try{localStorage.setItem('myOrder',JSON.stringify(mine))}catch{}render()}
+}
+function ask(row){
+  held=true;const a=row.dataset.k,box=document.createElement('div');
+  box.id='mv';box.style.cssText='position:fixed;inset:0;z-index:50;background:#000b;display:flex;align-items:flex-start;justify-content:center;padding:20vh 20px 0';
+  box.innerHTML=`<form style="width:100%;max-width:320px;text-align:center"><b dir="auto">${esc(row.querySelector('b').textContent)}</b><input type="number" inputmode="numeric" min="1" placeholder="ژمارەی شوێن" required style="margin-top:10px"><button class="on" style="width:100%">جێگۆڕکێ</button><button type="button" style="width:100%;margin-top:8px">پاشگەزبوونەوە</button></form>`;
+  document.body.append(box);const f=box.firstChild;f.querySelector('input').focus();
+  f.onsubmit=e=>{e.preventDefault();const n=+f.querySelector('input').value;box.remove();moveTo(a,n)};
+  f.querySelector('button[type=button]').onclick=()=>box.remove();
+}
+function askHide(row){
+  const k=row.dataset.k,box=document.createElement('div');box.id='mv';
+    box.style.cssText='position:fixed;inset:0;z-index:50;background:#000b;display:flex;align-items:center;justify-content:center;padding:20px';
+    box.innerHTML=`<article style="width:100%;max-width:320px;text-align:center"><b dir="auto">${esc(row.querySelector('b').textContent)}</b><p>ئەم کەناڵە ڕەش بکرێتەوە؟</p><div style="display:flex;gap:10px"><button type="button" class="on" style="flex:1">بەڵێ</button><button type="button" style="flex:1">نەخێر</button></div></article>`;
+    document.body.append(box);const [yes,no]=box.querySelectorAll('button');no.onclick=()=>box.remove();
+    yes.onclick=()=>{box.remove();run(()=>change(d=>{d.hidden=[...new Set([...(d.hidden||[]),k])]}),t('done'))};
+}
+const drop=()=>clearTimeout(hold);
+$('list').addEventListener('pointerdown',e=>{drop();held=false;const row=e.target.closest('.ch[data-k]');if(!row||e.target.closest('button'))return;const x=e.clientX,y=e.clientY;
+  hold=setTimeout(()=>ask(row),600);
+  let dx=0;const end=ok=>{row.onpointermove=row.onpointerup=row.onpointercancel=null;row.style.transform=row.style.opacity='';if(ok&&Math.abs(dx)>100&&token&&!busy){held=true;askHide(row)}};
+  row.onpointermove=m=>{const mx=m.clientX-x,my=m.clientY-y;if(Math.hypot(mx,my)>10)drop();
+    if(token&&!held&&Math.abs(mx)>20&&Math.abs(mx)>Math.abs(my)*1.5){dx=mx;row.setPointerCapture(m.pointerId);row.style.transform=`translateX(${mx}px)`;row.style.opacity=Math.abs(mx)>100?.4:.8}};
+  row.onpointerup=()=>end(true);row.onpointercancel=()=>end(false)});
+['pointerup','pointercancel'].forEach(n=>addEventListener(n,drop));addEventListener('scroll',drop,true);
+$('list').addEventListener('contextmenu',e=>{if(e.target.closest('.ch'))e.preventDefault()});
+document.addEventListener('click',e=>{if(held&&!e.target.closest('#mv')){held=false;e.stopPropagation();e.preventDefault()}},true);
+addEventListener('hashchange',()=>$('mv')?.remove());
 $('fs').onclick=()=>document.body.classList.toggle('full');
 matchMedia('(orientation:landscape)').addEventListener('change',e=>document.body.classList.toggle('full',e.matches&&!$('player').classList.contains('hide')));
 $('fk').onsubmit=e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f));

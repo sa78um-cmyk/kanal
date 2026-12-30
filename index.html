@@ -141,6 +141,7 @@ body.full #fs::after{content:"✕";font-size:22px}
 @media(orientation:landscape){body.full #player{width:100vw!important;height:100vh!important;transform:translate(-50%,-50%)}}
 #list .ch{touch-action:pan-y}
 </style>
+<style>#home a:last-child:nth-child(odd){grid-column:1/-1}</style>
 </head>
 <body>
 <header><a id="gear" class="press" href="#settings" aria-label="ڕێکخستن">⚙️</a><h1>وەستا طارق</h1><div data-i="sub">کەناڵە ناوخۆیەکان</div><a href="tel:07504446998" style="color:#f2b134;font-weight:700;font-size:20px;text-decoration:none">📞 <bdi dir="ltr">07504446998</bdi></a><svg viewBox="0 0 320 130" role="img" aria-label="تاوەر و ماڵ" style="display:block;width:100%;max-width:420px;margin:8px auto 0" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
@@ -163,7 +164,6 @@ body.full #fs::after{content:"✕";font-size:22px}
 <main>
 
 <div id="home">
-<a class="press" href="#channels" style="background:linear-gradient(135deg,#1d8fe1,#0b4f9c)"><i>📡</i><span data-i="channels">کەناڵەکان</span></a>
 <a class="press" href="#devices" style="background:linear-gradient(135deg,#e0474c,#8e1320)"><i>📺</i><span data-i="devices">جۆری جیهازی ناوخۆ</span></a>
 <a class="press" href="#cards" style="background:linear-gradient(135deg,#d98a00,#a85400)"><i>💳</i><span data-i="card">کارت</span></a>
 <a class="press" href="#tower" style="background:linear-gradient(135deg,#17a589,#0b6150)"><i>🗼</i><span data-i="tower">تاوەر</span></a>
@@ -217,6 +217,7 @@ body.full #fs::after{content:"✕";font-size:22px}
 </main>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
 <script>
+const noCh=()=>{if(location.hash==='#channels')history.replaceState(null,'',location.pathname+location.search)};noCh();addEventListener('hashchange',noCh);
 const T={"refresh":["🔄 نوێکردنەوە","🔄 تحديث","🔄 Refresh","🔄 Yenile"],"model": ["جۆری کارت (وەک: ٣ مانگی)", "نوع البطاقة (مثل: ٣ أشهر)", "Card type (e.g. 3 months)", "Kart türü (ör. 3 aylık)"], "ord": ["داواکردن", "اطلب", "Order", "Sipariş ver"], "cost": ["نرخ", "السعر", "Price", "Fiyat"], "count": ["ژمارەی کەناڵەکان", "عدد القنوات", "Channels", "Kanallar"], "url": ["لینکی پەخش m3u8", "رابط البث m3u8", "Stream link m3u8", "Yayın bağlantısı m3u8"], "watch": ["▶ سەیرکردن", "▶ مشاهدة", "▶ Watch", "▶ İzle"], "off": ["ئەم کەناڵە ئێستا کار ناکات.", "هذه القناة لا تعمل الآن.", "This channel is not working right now.", "Bu kanal şu anda çalışmıyor."], "settings": ["ڕێکخستن", "الإعدادات", "Settings", "Ayarlar"], "language": ["زمان", "اللغة", "Language", "Dil"], "sub": ["کەناڵە ناوخۆیەکان", "القنوات المحلية", "Local channels", "Yerel kanallar"], "channels": ["کەناڵەکان", "القنوات", "Channels", "Kanallar"], "devices": ["جۆری جیهازی ناوخۆ", "أنواع الأجهزة المحلية", "Local receivers", "Yerel alıcılar"], "card": ["کارت", "البطاقات", "Cards", "Kartlar"], "tower": ["تاوەر", "البرج", "Tower", "Verici"], "learn": ["فێرکاری", "الشروحات", "Tutorials", "Eğitim videoları"], "back": ["→ گەڕانەوە بۆ سەرەتا", "→ العودة إلى الرئيسية", "← Back to home", "← Ana sayfaya dön"], "devTitle": ["کارت", "البطاقات", "Cards", "Kartlar"], "towerTitle": ["تاوەرەکانی کەناڵە ناوخۆیەکان", "أبراج القنوات المحلية", "Local channel towers", "Yerel kanal vericileri"], "towerArea": ["هەولێر و دەوروبەری", "أربيل وضواحيها", "Erbil and surroundings", "Erbil ve çevresi"], "cardTitle": ["کارت", "البطاقات", "Cards", "Kartlar"], "order1": ["کارتی ١ ساڵی — داواکردن", "بطاقة سنة — اطلب", "1-year card — order", "1 yıllık kart — sipariş"], "order6": ["کارتی ٦ مانگی — داواکردن", "بطاقة ٦ أشهر — اطلب", "6-month card — order", "6 aylık kart — sipariş"], "c6": ["کارتی ٦ مانگی", "بطاقة ٦ أشهر", "6-month card", "6 aylık kart"], "c1": ["کارتی ١ ساڵی", "بطاقة سنة", "1-year card", "1 yıllık kart"], "chName": ["ناوی کەناڵ", "اسم القناة", "Channel name", "Kanal adı"], "sat": ["تەوەر (مانگی دەستکرد)", "القمر الصناعي", "Satellite", "Uydu"], "freq": ["تەرەدود", "التردد", "Frequency", "Frekans"], "pol": ["پۆلارایزەیشن H یان V", "الاستقطاب H أو V", "Polarization H or V", "Polarizasyon H veya V"], "sym": ["سیمبۆل ڕەیت", "معدل الترميز", "Symbol rate", "Sembol oranı"], "title": ["ناونیشان", "العنوان", "Title", "Başlık"], "device": ["جۆری جیهاز", "نوع الجهاز", "Receiver type", "Alıcı türü"], "tw": ["بەخش و تاوەر", "البث والبرج", "Broadcast and tower", "Yayın ve verici"], "price": ["نرخ (ئارەزوومەندانە)", "السعر (اختياري)", "Price (optional)", "Fiyat (isteğe bağlı)"], "addCh": ["زیادکردنی کەناڵ", "إضافة قناة", "Add channel", "Kanal ekle"], "addCard": ["زیادکردنی کارت", "إضافة بطاقة", "Add card", "Kart ekle"], "hint": ["وێنە یان ڤیدیۆ (وا باشە MP4)، لە ٢٥MB کەمتر.", "صورة أو فيديو (يفضل MP4) أقل من ٢٥MB.", "Photo or video (MP4 preferred), under 25MB.", "Fotoğraf veya video (tercihen MP4), 25MB altında."], "upload": ["بارکردن", "رفع", "Upload", "Yükle"], "addPic": ["زیادکردنی وێنە", "إضافة صورة", "Add photo", "Fotoğraf ekle"], "picName": ["ناو یان نرخ", "الاسم أو السعر", "Name or price", "Ad veya fiyat"], "admin": ["ئەدمین", "المدير", "Admin", "Yönetici"], "logout": ["دەرچوون", "خروج", "Log out", "Çıkış"], "del": ["سڕینەوە", "حذف", "Delete", "Sil"], "sure": ["دڵنیام، بیسڕەوە", "متأكد، احذف", "Yes, delete", "Evet, sil"], "empty": ["هێشتا هیچ شتێک زیاد نەکراوە.", "لم تتم إضافة شيء بعد.", "Nothing added yet.", "Henüz bir şey eklenmedi."], "wait": ["چاوەڕێ بکە…", "انتظر…", "Please wait…", "Lütfen bekleyin…"], "fail": ["سەرنەکەوت. ئینتەرنێت و توکن بپشکنە", "فشلت العملية. تحقق من الإنترنت والرمز", "Failed. Check internet and token", "Başarısız. İnterneti ve token'ı kontrol edin"], "big": ["فایلەکە لە ٢٥MB گەورەترە.", "الملف أكبر من ٢٥MB.", "File is larger than 25MB.", "Dosya 25MB'tan büyük."], "done": ["تەواو بوو. ١ تا ٣ خولەک دەخایەنێت تا دەربکەوێت.", "تم. قد يستغرق الظهور من دقيقة إلى ٣ دقائق.", "Done. It can take 1–3 minutes to appear.", "Tamamlandı. Görünmesi 1–3 dakika sürebilir."], "token": ["توکن دابنێ و Enter دابگرە", "أدخل الرمز واضغط Enter", "Paste token and press Enter", "Token'ı yapıştırıp Enter'a basın"], "welcome": ["بەخێربێیت", "أهلاً بك", "Welcome", "Hoş geldiniz"], "neterr": ["زانیارییەکان نەهاتن، ئینتەرنێت بپشکنە.", "تعذر تحميل البيانات، تحقق من الإنترنت.", "Could not load data. Check your internet.", "Veriler yüklenemedi. İnternetinizi kontrol edin."]};
 let lang='ku';try{lang=localStorage.getItem('lang')||'ku'}catch{}
 const t=k=>T[k][['ku','ar','en','tr'].indexOf(lang)]||T[k][0];
@@ -531,19 +532,38 @@ $('list').onclick=$('pics').onclick=e=>{
 const cleanToken=v=>{v=v.replace(/[^A-Za-z0-9_]/g,'');const m=v.match(/github_pat_[A-Za-z0-9]{22}_[A-Za-z0-9]{59}|ghp_[A-Za-z0-9]{36}/g);return m?m[m.length-1]:v};
 const tell=m=>{say(m);$('msg').scrollIntoView({block:'center'})};
 const closeLogin=()=>{const b=$('tkbox');if(b)b.remove()};
+const getEnc=()=>{try{return JSON.parse(localStorage.getItem('chEnc'))}catch{return null}};
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function keyFrom(pw,salt){
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function lock(text,pw){
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const d=await crypto.subtle.encrypt({name:'AES-GCM',iv},await keyFrom(pw,salt),new TextEncoder().encode(text));
+  return JSON.stringify({s:b64(salt),i:b64(iv),d:b64(d)});
+}
+async function unlock(o,pw){
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.i)},await keyFrom(pw,unb64(o.s)),unb64(o.d)));
+}
 async function login(){
   if(busy)return;
-  const v=cleanToken($('tk').value);
+  const saved=getEnc(),pw=$('pw').value.replace(/[٠-٩۰-۹]/g,d=>d.charCodeAt(0)&15);
+  if(!/^[0-9]{4}$/.test(pw))return tell('پاسورد دەبێت ٤ ژمارە بێت.');
+  let v;
+  if(saved){try{v=await unlock(saved,pw)}catch{return tell('❌ پاسوردەکە هەڵەیە.')}}
+  else v=cleanToken($('tk').value);
   if(!v)return tell('سەرەتا توکنەکە Paste بکە.');
   busy=true;token=v;$('tkgo').disabled=true;tell(t('wait'));
   try{
     const r=await gh('');
     if(!r.permissions?.push)throw Object.assign(new Error('read only'),{status:403});
     data=(await remote()).d;
-    try{localStorage.setItem('chToken',token)}catch{}
+    try{if(!saved)localStorage.setItem('chEnc',await lock(token,pw));localStorage.removeItem('chToken')}catch{}
     closeLogin();render();tell('✅ '+t('welcome'));
   }catch(e){
-    token='';$('tk').value='';$('tkgo').disabled=false;
+    token='';if($('tk'))$('tk').value='';if(saved&&(e.status===401||e.status===403))try{localStorage.removeItem('chEnc')}catch{};if(saved&&(e.status===401||e.status===403))closeLogin();$('tkgo').disabled=false;
     tell('❌ '+({401:'توکنەکە هەڵەیە یان کۆنە (401). توکنێکی نوێ دروست بکە.',403:'توکنەکە دەسەڵاتی نووسینی نییە (403). Contents: Read and write دابنێ.',404:'ڕیپۆزیتۆرییەکە نەدۆزرایەوە (404). لە توکنەکەدا kanal هەڵبژێرە.'}[e.status]||t('fail')+' ('+e.message+')'));
   }
   busy=false;
@@ -557,11 +577,12 @@ function askLogout(){
 }
 $('adm').onclick=()=>{
   if(token)return askLogout();
-  if($('tk'))return $('tk').focus();
-  $('adm').insertAdjacentHTML('beforebegin','<span id="tkbox" style="display:block"><input id="tk" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_..."><button type="button" id="tkgo" class="on" style="width:100%;margin-bottom:8px">چوونەژوورەوە</button></span>');
+  if($('pw'))return $('pw').focus();
+  const first=!getEnc();
+  $('adm').insertAdjacentHTML('beforebegin','<span id="tkbox" style="display:block">'+(first?'<input id="tk" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_... (تەنها یەکجار)">':'')+'<input id="pw" type="password" inputmode="numeric" maxlength="4" dir="ltr" autocomplete="off" placeholder="پاسوردی ٤ ژمارە"><button type="button" id="tkgo" class="on" style="width:100%;margin-bottom:8px">چوونەژوورەوە</button></span>');
   $('tkgo').onclick=login;
-  $('tk').onkeydown=e=>{if(e.key==='Enter')login()};
-  say('توکنەکە Paste بکە و دوگمەی «چوونەژوورەوە» دابگرە.');
+  $('pw').onkeydown=e=>{if(e.key==='Enter')login()};
+  say(first?'یەکجار توکنەکە Paste بکە و پاسوردێک دابنێ.':'پاسوردەکەت بنووسە.');
 };
 (async()=>{
   try{if(token)data=(await remote()).d;else{const r=await fetch('data.json?t='+Date.now());if(r.ok)data=await r.json()}}

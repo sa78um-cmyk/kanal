@@ -2,11 +2,11 @@
 <html lang="ckb" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-ver" content="12">
-<meta name="app-name" content="4.2">
+<meta name="app-ver" content="13">
+<meta name="app-name" content="4.3">
 <meta name="app-notes" content="دیزاینی نوێی جوڵاو.">
-<script>(()=>{if(window.__boot)return;window.__boot=12;try{const s=localStorage.getItem('appHtml'),v=+((s&&s.match(/name="app-ver" content="(\d+)"/)||[])[1]||0);
-if(v>12){if(localStorage.getItem('appTry')){localStorage.removeItem('appHtml');localStorage.removeItem('appTry')}else{localStorage.setItem('appTry','1');window.__boot=v;document.write(s+'<plaintext style="display:none">')}}else if(s)localStorage.removeItem('appHtml')}catch(e){}})()</script>
+<script>(()=>{if(window.__boot)return;window.__boot=13;try{const s=localStorage.getItem('appHtml'),v=+((s&&s.match(/name="app-ver" content="(\d+)"/)||[])[1]||0);
+if(v>13){if(localStorage.getItem('appTry')){localStorage.removeItem('appHtml');localStorage.removeItem('appTry')}else{localStorage.setItem('appTry','1');window.__boot=v;document.write(s+'<plaintext style="display:none">')}}else if(s)localStorage.removeItem('appHtml')}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>وەستا طارق</title>
 <style>
@@ -514,7 +514,7 @@ function render(){
   $('home').classList.toggle('hide',!home);$('back').classList.toggle('hide',home);
   $('order').classList.add('hide');$('devs').classList.toggle('hide',h!=='devices'&&h!=='cards'&&!sub);
   document.querySelectorAll('.dev a').forEach(e=>e.classList.toggle('sel',e.hash==='#'+h));$('towerv').classList.toggle('hide',h!=='tower');
-  $('fc').classList.add('hide');$('fv').classList.toggle('hide',!token||tab!==1);$('fk').classList.add('hide');
+  $('fc').classList.toggle('hide',!token||tab!==0);$('fv').classList.toggle('hide',!token||tab!==1);$('fk').classList.add('hide');
   $('fp').classList.toggle('hide',!token||home||tab===0||tab===1||h==='settings'||h==='devices'||h==='tower'||h==='cards');
   const fp=$('fp');fp.price.classList.toggle('hide',!sub);fp.n.placeholder=tw?'ناوی تاوەر':t(sub?'model':'picName');fp.querySelector('[data-i="addPic"]').textContent=t(sub?'addCard':'addPic');if(sub)fp.n.setAttribute('list','ctypes');else fp.n.removeAttribute('list');$('settings').classList.toggle('hide',h!=='settings');
   $('list').classList.toggle('hide',tab<0||tab===2);
@@ -522,7 +522,7 @@ function render(){
   $('adm').style.display=h==='settings'&&(token||showAdm)?'block':'none';
   const pics=(data.pics||[]).filter(x=>x.sec===h);
   $('pics').innerHTML=pics.map(x=>`<article><b>${esc(x.n)}</b>${x.price?`<div>${t('cost')}: ${esc(x.price)}</div>`:''}${x.fq?`<div>تەرەدود: <bdi dir="ltr">${esc(x.fq)}</bdi></div>`:''}${x.pol?`<div>پۆلارایزەیشن: <bdi dir="ltr">${esc(x.pol)}</bdi></div>`:''}${x.sr?`<div>سیمبۆل ڕەیت: <bdi dir="ltr">${esc(x.sr)}</bdi></div>`:''}${x.note?`<div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(x.note)}</div>`:''}${media(x)}${sub?`<a href="tel:07504446998" style="display:block;margin-top:8px;padding:10px;border-radius:14px;background:#f2b134;color:#10222f;font-weight:700;text-decoration:none;text-align:center">${t('ord')} 📞</a>`:''}${delBtn(x)}</article>`).join('')||(h==='tvbox'||sub||tw?`<p>${t('empty')}</p>`:'');
-  document.body.classList.toggle('chp',tab===0);document.body.classList.toggle('devp',h==='devices'||sub);$('chtop').classList.toggle('hide',tab!==0);
+  document.body.classList.toggle('chp',tab===0);document.body.classList.toggle('devp',h==='devices'||sub);$('chtop').classList.toggle('hide',tab!==0);$('fc').elements.c.value=cat;
   $('cats').innerHTML=CATS.map(([id,,col],i)=>`<button type="button" data-c="${id}" class="${id===cat?'sel':''}" style="background:${col}">${cn(i)}</button>`).join('');
   
   let items=([[...LIVE,...data.channels],data.videos,data.cards||[]][tab]||[]).filter(x=>tab!==0||(x.c||'ku')===cat);

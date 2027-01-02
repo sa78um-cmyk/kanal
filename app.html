@@ -2,11 +2,11 @@
 <html lang="ckb" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-ver" content="13">
-<meta name="app-name" content="4.3">
+<meta name="app-ver" content="18">
+<meta name="app-name" content="4.8">
 <meta name="app-notes" content="دیزاینی نوێی جوڵاو.">
-<script>(()=>{if(window.__boot)return;window.__boot=13;try{const s=localStorage.getItem('appHtml'),v=+((s&&s.match(/name="app-ver" content="(\d+)"/)||[])[1]||0);
-if(v>13){if(localStorage.getItem('appTry')){localStorage.removeItem('appHtml');localStorage.removeItem('appTry')}else{localStorage.setItem('appTry','1');window.__boot=v;document.write(s+'<plaintext style="display:none">')}}else if(s)localStorage.removeItem('appHtml')}catch(e){}})()</script>
+<script>(()=>{if(window.__boot)return;window.__boot=18;try{const s=localStorage.getItem('appHtml'),v=+((s&&s.match(/name="app-ver" content="(\d+)"/)||[])[1]||0);
+if(v>18){if(localStorage.getItem('appTry')){localStorage.removeItem('appHtml');localStorage.removeItem('appTry')}else{localStorage.setItem('appTry','1');window.__boot=v;document.write(s+'<plaintext style="display:none">')}}else if(s)localStorage.removeItem('appHtml')}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>وەستا طارق</title>
 <style>
@@ -249,6 +249,7 @@ html body.menu #menu{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 html body.menu #menu button{height:132px!important}
 html body.menu #menu button[data-yt]{grid-column:auto!important;width:auto!important;flex-direction:column!important;justify-content:center!important;gap:10px!important;padding:8px 2px!important;border-radius:99px!important;font-size:13px!important}
 </style>
+<script>function impMine(){try{return (JSON.parse(localStorage.getItem("impList"))||[]).filter(x=>x.c).map(x=>({n:x.n,u:x.u,c:x.c,mine:1}))}catch{return []}}</script>
 </head>
 <body>
 <header></header>
@@ -283,15 +284,24 @@ html body.menu #menu button[data-yt]{grid-column:auto!important;width:auto!impor
 
 <div id="player" class="hide"><b id="pname"></b><div id="screen"><video id="tv" controls autoplay playsinline controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture></video><div id="wm" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#0b1224" stroke="#ffcf5c" stroke-width="2"/><path d="M10 17a14 14 0 0 0 15 15z" fill="#fff"/><path d="M17 24l7-7" stroke="#fff" stroke-width="2"/><circle cx="25" cy="16" r="2.5" fill="#ffcf5c"/><path d="M24 9a8 8 0 0 1 8 8M25 13a4 4 0 0 1 3 3" stroke="#ffcf5c" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="clip"><b>TARIQ<em>sat</em></b></span></div></div><button type="button" id="fs" aria-label="گەورەکردن">⛶ گەورەکردن</button></div>
 <a id="sg" href="#settings" aria-label="ڕێکخستن">⚙️</a><div id="chtop" class="hide"><h2>TARIQ SAT</h2><div id="cats"></div></div>
+
+
+
+<article id="settings" class="hide">
+<div id="me"><div id="hi" data-i="hi">بەخێربێن</div><h1>وەستا طارق</h1><p>بۆ هەر پرسیار و پێشنیارێک پەیوەندی بکەن</p><a class="tel" href="tel:07504446998">📞 07504446998</a></div>
+<button type="button" class="set" data-open="lang"><i>🌐</i><span data-i="language">زمان</span></button>
+<div id="lang" class="hide"><button type="button" data-l="ku">کوردی</button><button type="button" data-l="ar">العربية</button><button type="button" data-l="en" dir="ltr">English</button><button type="button" data-l="tr" dir="ltr">Türkçe</button></div>
+<button type="button" class="set" data-open="cols"><i>🎨</i><span data-i="color">ڕەنگ</span></button>
+<div id="cols" class="hide"></div>
+<button type="button" class="set" data-open="dev"><i>📱</i><span data-i="device2">جۆری ئامێر</span></button>
+<div id="dev" class="hide"></div>
+<div id="pub" class="hide"><input id="note" maxlength="200" data-p="ph"><button type="button" class="set" id="send"><span data-i="send"></span></button></div>
+<button type="button" class="set" id="ref"><i>🔄</i><span data-i="update">نوێکردنەوە</span></button>
+</article>
 <form id="fc" class="hide">
 <input name="n" placeholder="ناوی کەناڵ" data-p="chName" required>
-<input name="s" placeholder="تەوەر (مانگی دەستکرد)" data-p="sat">
-<input name="f" placeholder="تەرەدود" data-p="freq" inputmode="numeric">
+<input required name="u" type="url" dir="ltr" placeholder="لینکی پەخش m3u8" data-p="url">
 <select name="c"><option value="fl">فیلم</option><option value="kd">منداڵان</option><option value="ku">کوردی</option><option value="tr">Türkçe</option><option value="fa">فارسی</option><option value="ar">عربي</option><option value="sp">وەرزش</option></select>
-<input name="logo" type="url" dir="ltr" placeholder="لینکی لۆگۆ">
-<input name="u" type="url" dir="ltr" placeholder="لینکی پەخش m3u8" data-p="url">
-<input name="p" placeholder="پۆلارایزەیشن H یان V" data-p="pol">
-<input name="r" placeholder="سیمبۆل ڕەیت" data-p="sym" inputmode="numeric">
 <button class="on" data-i="addCh">زیادکردنی کەناڵ</button></form>
 <form id="fv" class="hide">
 <input name="n" placeholder="ناونیشان" data-p="title" required>
@@ -305,22 +315,20 @@ html body.menu #menu button[data-yt]{grid-column:auto!important;width:auto!impor
 <select name="f"><option value="کارتی ٦ مانگی" data-i="c6">کارتی ٦ مانگی</option><option value="کارتی ١ ساڵی" data-i="c1">کارتی ١ ساڵی</option></select>
 <input name="p" placeholder="نرخ (ئارەزوومەندانە)" data-p="price">
 <button class="on" data-i="addCard">زیادکردنی کارت</button></form>
-<article id="settings" class="hide">
-<div id="me"><div id="hi" data-i="hi">بەخێربێن</div><h1>وەستا طارق</h1><p>بۆ هەر پرسیار و پێشنیارێک پەیوەندی بکەن</p><a class="tel" href="tel:07504446998">📞 07504446998</a></div>
-<button type="button" class="set" data-open="lang"><i>🌐</i><span data-i="language">زمان</span></button>
-<div id="lang" class="hide"><button type="button" data-l="ku">کوردی</button><button type="button" data-l="ar">العربية</button><button type="button" data-l="en" dir="ltr">English</button><button type="button" data-l="tr" dir="ltr">Türkçe</button></div>
-<button type="button" class="set" data-open="cols"><i>🎨</i><span data-i="color">ڕەنگ</span></button>
-<div id="cols" class="hide"></div>
-<button type="button" class="set" data-open="dev"><i>📱</i><span data-i="device2">جۆری ئامێر</span></button>
-<div id="dev" class="hide"></div>
-<div id="pub" class="hide"><input id="note" maxlength="200" data-p="ph"><button type="button" class="set" id="send"><span data-i="send"></span></button></div>
-<button type="button" class="set" id="ref"><i>🔄</i><span data-i="update">نوێکردنەوە</span></button>
-</article>
 <form id="fp" class="hide"><b data-i="addPic">زیادکردنی وێنە</b>
+<select name="where"><option value="dev1">کارت — iSTAR</option><option value="dev2">کارت — HD BOX</option><option value="dev3">کارت — Family box</option><option value="dev4">کارت — Mixmedia</option><option value="tw1">تاوەر — iSTAR</option><option value="tw2">تاوەر — HD BOX</option><option value="tw3">تاوەر — Family box</option><option value="tw4">تاوەر — Mixmedia</option><option value="tvbox">TV box</option></select>
 <input name="n" placeholder="ناو یان نرخ" data-p="picName" required>
 <input name="price" class="hide" placeholder="نرخ" data-p="cost">
 <input name="file" type="file" accept="image/*" required>
 <button class="on" data-i="upload">بارکردن</button></form>
+<section id="imp" class="hide"><b>📥 کەناڵەکانم (تەنها من دەیبینم)</b>
+<input id="iurl" type="url" dir="ltr" placeholder="لینکی لیستی m3u">
+<button type="button" class="on" id="iget">هێنانی کەناڵەکان</button>
+<label>یان فایلی m3u هەڵبژێرە: <input id="ifile" type="file"></label>
+<input id="iq" type="search" placeholder="گەڕان…">
+<div id="ilist"></div><button type="button" id="iclear">سڕینەوەی ئەوانەی دانەنراون</button></section>
+
+
 <datalist id="ctypes"><option value="کارتی ٣ مانگی"><option value="کارتی ٦ مانگی"><option value="کارتی ١ ساڵی"></datalist>
 <div id="pics"></div>
 <input id="q" type="search" class="hide" placeholder="ناوی کەناڵ بنووسە…" aria-label="گەڕان" autocomplete="off">
@@ -368,7 +376,7 @@ function applyLang(){
 }
 const ytId=u=>(String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|live\/|embed\/))([A-Za-z0-9_-]{11})/)||[])[1];
 const media=x=>!x.yt&&!x.path?'':x.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${esc(x.yt)}" title="${esc(x.n)}" style="width:100%;aspect-ratio:16/9;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><a href="https://youtu.be/${esc(x.yt)}" target="_blank" rel="noopener" style="display:block;color:var(--sig);text-align:center">▶ کردنەوە لە YouTube</a>`:/\.(jpe?g|png|gif|webp|heic)$/i.test(x.path)?`<img alt="${esc(x.n)}" src="${esc(x.path)}">`:`<video controls preload="metadata" src="${esc(x.path)}"></video>`;
-const delBtn=x=>token?`<div><button data-del="${x.id}">${t('del')}</button></div>`:'';
+const delBtn=x=>token&&location.hash!=='#channels'?`<div><button data-del="${x.id}">${t('del')}</button></div>`:'';
 const cardName=v=>v===T.c6[0]?t('c6'):v===T.c1[0]?t('c1'):v;
 const LIVE=[
   {n:'TRT Spor Yıldız',c:'sp',u:'https://tv-trtspor2.medya.trt.com.tr/master.m3u8',ext:1},
@@ -514,7 +522,7 @@ function render(){
   $('home').classList.toggle('hide',!home);$('back').classList.toggle('hide',home);
   $('order').classList.add('hide');$('devs').classList.toggle('hide',h!=='devices'&&h!=='cards'&&!sub);
   document.querySelectorAll('.dev a').forEach(e=>e.classList.toggle('sel',e.hash==='#'+h));$('towerv').classList.toggle('hide',h!=='tower');
-  $('fc').classList.toggle('hide',!token||tab!==0);$('fv').classList.toggle('hide',!token||tab!==1);$('fk').classList.add('hide');
+  $('fc').classList.toggle('hide',!token||tab!==0);$('imp').classList.toggle('hide',!(token||showAdm)||h!=='settings');$('fv').classList.toggle('hide',!token||tab!==1);$('fk').classList.add('hide');
   $('fp').classList.toggle('hide',!token||home||tab===0||tab===1||h==='settings'||h==='devices'||h==='tower'||h==='cards');
   const fp=$('fp');fp.price.classList.toggle('hide',!sub);fp.n.placeholder=tw?'ناوی تاوەر':t(sub?'model':'picName');fp.querySelector('[data-i="addPic"]').textContent=t(sub?'addCard':'addPic');if(sub)fp.n.setAttribute('list','ctypes');else fp.n.removeAttribute('list');$('settings').classList.toggle('hide',h!=='settings');
   $('list').classList.toggle('hide',tab<0||tab===2);
@@ -525,10 +533,10 @@ function render(){
   document.body.classList.toggle('chp',tab===0);document.body.classList.toggle('devp',h==='devices'||sub);$('chtop').classList.toggle('hide',tab!==0);$('fc').elements.c.value=cat;
   $('cats').innerHTML=CATS.map(([id,,col],i)=>`<button type="button" data-c="${id}" class="${id===cat?'sel':''}" style="background:${col}">${cn(i)}</button>`).join('');
   
-  let items=([[...LIVE,...data.channels],data.videos,data.cards||[]][tab]||[]).filter(x=>tab!==0||(x.c||'ku')===cat);
+  let items=([[...LIVE,...data.channels,...impMine()],data.videos,data.cards||[]][tab]||[]).filter(x=>tab!==0||(x.c||'ku')===cat||(cat==='kd'&&/Zarok|Çocuk/.test(x.n)));
   let waiting=false;
   if(tab===0){
-    const must=x=>x.u&&(x.ext||(cat!=='ku'&&cat!=='tr'));
+    const must=x=>x.u&&!x.mine&&(x.ext||(cat!=='ku'&&cat!=='tr'));
     if(cat!=='ku'&&cat!=='tr')items=items.filter(x=>x.u||x.w);
     if(canProbe()){const l=items.filter(must);l.forEach(x=>check(x.u));waiting=l.some(x=>alive[x.u]===null);items=items.filter(x=>!must(x)||alive[x.u])}
   }
@@ -543,12 +551,18 @@ function render(){
     +(x.id?delBtn(x):'')+'</article>').join('')||`<p>${t('empty')}</p>`);
   if(tab===0){const n=[...LIVE,...data.channels].filter(x=>(x.c||'ku')===cat&&(myHid.includes(key(x))||(token&&(data.hidden||[]).includes(key(x))))).length;if(n)$('list').insertAdjacentHTML('beforeend',`<button type="button" data-back style="display:block;width:100%">گەڕاندنەوەی ڕەشکراوەکان (${n})</button>`)}
   if(tab!==0||cat!==qCat){$('q').value='';$('q').classList.add('hide');qCat=cat}
+  placeForms(h);
   find();
+}
+function placeForms(h){
+  const a=!!token&&h==='settings';['fc','fv','fk','fp'].forEach(i=>$(i).classList.toggle('hide',!a));
+  const f=$('fp'),dev=()=>f.price.classList.toggle('hide',!f.where.value.startsWith('dev'));f.where.onchange=dev;dev();
+  f.n.placeholder=t('picName');f.querySelector('[data-i="addPic"]').textContent=t('addPic');
 }
 function tiles(){
   $('list').innerHTML=CATS.map(([id,name])=>{
-    let l=[...LIVE,...data.channels].filter(x=>(x.c||'ku')===id||(id==='kd'&&/Zarok|Çocuk/.test(x.n))||(id==='fl'&&/^MBC (2|Action)/.test(x.n)));
-    if(id!=='ku'&&id!=='tr'){l=l.filter(x=>x.u);if(canProbe()){l.forEach(x=>check(x.u));l=l.filter(x=>alive[x.u])}}
+    let l=[...LIVE,...data.channels,...impMine()].filter(x=>(x.c||'ku')===id||(id==='kd'&&/Zarok|Çocuk/.test(x.n))||(id==='fl'&&/^MBC (2|Action)/.test(x.n)));
+    if(id!=='ku'&&id!=='tr'){l=l.filter(x=>x.u);if(canProbe()){l.forEach(x=>check(x.u));l=l.filter(x=>x.mine||alive[x.u])}}
     const top=['Rudaw','Kurdistan 24','AVA TV','KurdSat','Channel 8'],rank=x=>/^(MBC|beIN)/.test(x.n)?-1:x.w?99:top.includes(x.n)?top.indexOf(x.n):50;l.sort((a,b)=>rank(a)-rank(b));
     return l.length?`<h3 class="sec">${name} <small>${l.length}</small></h3><div class="row">`+l.map(x=>`<article class="ch${x.u&&x.u===playing?' on':''}" role="button" tabindex="0"${x.w?` data-w="${esc(x.w)}"`:''}${x.u?` data-u="${esc(x.u)}" data-name="${esc(x.n)}"`:''}><div class="box" data-n="${esc(x.n)}">${logoOf(x)}</div><b>${esc(x.n)}</b>${x.id?delBtn(x):''}</article>`).join('')+'</div>':'';
   }).join('');
@@ -633,10 +647,11 @@ function moveTo(a,n){
 function ask(row){
   held=true;const a=row.dataset.k,box=document.createElement('div');
   box.id='mv';box.style.cssText='position:fixed;inset:0;z-index:50;background:#000b;display:flex;align-items:flex-start;justify-content:center;padding:20vh 20px 0';
-  box.innerHTML=`<form style="width:100%;max-width:320px;text-align:center"><b dir="auto">${esc(row.querySelector('b').textContent)}</b><input type="number" inputmode="numeric" min="1" placeholder="ژمارەی شوێن" required style="margin-top:10px"><button class="on" style="width:100%">جێگۆڕکێ</button><button type="button" style="width:100%;margin-top:8px">پاشگەزبوونەوە</button></form>`;
+  box.innerHTML=`<form style="width:100%;max-width:320px;text-align:center"><b dir="auto">${esc(row.querySelector('b').textContent)}</b><input type="number" inputmode="numeric" min="1" placeholder="ژمارەی شوێن" required style="margin-top:10px"><button class="on" style="width:100%">جێگۆڕکێ</button><button type="button" data-hide style="width:100%;margin-top:8px">ڕەشکردنەوە</button><button type="button" style="width:100%;margin-top:8px">پاشگەزبوونەوە</button></form>`;
   document.body.append(box);const f=box.firstChild;f.querySelector('input').focus();
   f.onsubmit=e=>{e.preventDefault();const n=+f.querySelector('input').value;box.remove();moveTo(a,n)};
-  f.querySelector('button[type=button]').onclick=()=>box.remove();
+  f.querySelector('[data-hide]').onclick=()=>{box.remove();askHide(row)};
+  f.querySelector('button[type=button]:not([data-hide])').onclick=()=>box.remove();
 }
 function askHide(row){
   const k=row.dataset.k,box=document.createElement('div');box.id='mv';
@@ -662,7 +677,7 @@ $('fk').onsubmit=e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(ne
   run(async()=>{await change(d=>(d.cards=d.cards||[]).push({...o,id:''+Date.now()}));f.reset()},t('done'))};
 $('fc').onsubmit=e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f));
   run(async()=>{await change(d=>d.channels.push({...o,id:''+Date.now()}));f.reset()},t('done'))};
-const sendFile=(form,save)=>form.onsubmit=e=>{e.preventDefault();const f=e.target,file=f.file.files[0],n=f.n.value,sec=location.hash.slice(1);
+const sendFile=(form,save)=>form.onsubmit=e=>{e.preventDefault();const f=e.target,file=f.file.files[0],n=f.n.value,sec=f.where?f.where.value:location.hash.slice(1);
   if(file.size>25e6)return say(t('big'));
   run(async()=>{const m=await upload(file);await change(d=>save(d,{...m,n,...(f.price&&/^dev/.test(sec)?{price:f.price.value}:{})},sec));f.reset()},t('done'))};
 sendFile($('fv'),(d,x)=>d.videos.push(x));
@@ -805,5 +820,43 @@ addEventListener('focusin',e=>{on=TABS().includes(e.target)});
 const keep=()=>{if(on&&document.activeElement===document.body&&location.hash==='#channels')tab()?.focus()};
 new MutationObserver(keep).observe(document.body,{childList:true,subtree:true});
 if(/AndroidTV/.test(navigator.userAgent))setTimeout(()=>document.querySelector('#menu button')?.focus(),300)})();
-</script></body>
+</script><style>#imp{margin:12px 0}#imp input,#imp button{width:100%;margin:5px 0}.ir{border:1px solid var(--mute);border-radius:12px;padding:8px;margin:6px 0}#imp .ir{text-align:start}#isheet{position:fixed;left:8px;right:8px;bottom:8px;z-index:50;background:var(--card);border:2px solid var(--sig);border-radius:18px;padding:12px;text-align:center}#isheet div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}#isheet>button{margin:0 4px}</style>
+<script>
+(()=>{
+let list=[];try{list=JSON.parse(localStorage.getItem('impList'))||[]}catch{}
+const keep=()=>{try{localStorage.setItem('impList',JSON.stringify(list))}catch{say('لیستەکە زۆر گەورەیە، دوای داخستن نامێنێت.')}};
+const names=c=>cn(CATS.findIndex(v=>v[0]===c));
+const draw=()=>{const q=$('iq').value.trim().toLowerCase(),f=list.filter(x=>x.n.toLowerCase().includes(q));
+  $('ilist').innerHTML='<small>'+f.length+' کەناڵ'+(f.length>100?' (١٠٠ی یەکەم، بگەڕێ)':'')+'</small>'+f.slice(0,100).map(x=>`<button type="button" class="ir" data-k="${list.indexOf(x)}">▶ <b>${esc(x.n)}</b>${x.c?' — ✅ '+names(x.c):''}</button>`).join('')};
+const ask=k=>{const x=list[k];$('isheet')?.remove();
+  document.body.insertAdjacentHTML('beforeend',`<div id="isheet"><b>«${esc(x.n)}» بخەمە کام بەش؟</b><div>${CATS.map(([id])=>`<button type="button" data-c="${id}">${names(id)}</button>`).join('')}</div><button type="button" data-c="-">لابردن لە بەشەکە</button><button type="button" data-c="">داخستن</button></div>`);
+  $('isheet').onclick=e=>{const c=e.target.dataset.c;if(c===undefined)return;
+    if(c){if(c==='-')delete x.c;else x.c=c;keep();draw();render();say(c==='-'?'لابرا.':'✅ «'+x.n+'» زیادکرا بۆ بەشی '+names(c)+' (تەنها لای تۆ)')}
+    $('isheet').remove()}};
+const merge=n=>{const old=list.filter(x=>x.c);list=[...old,...n.filter(v=>!old.some(o=>o.u===v.u))]};
+const read=(text,url)=>{
+  if(/#EXT-X-(STREAM-INF|TARGETDURATION)/.test(text)){
+    if(!url)return say('ئەم فایلە تەنها یەک کەناڵە، لینکەکەی دابنێ.');
+    merge([{n:url.split('/').pop().split('.')[0]||'کەناڵ',u:url}]);
+  }else{
+    const out=[];let name='';
+    for(const l of text.split(/\r?\n/).map(v=>v.trim())){
+      if(l.startsWith('#EXTINF'))name=l.slice(l.lastIndexOf(',')+1).trim();
+      else if(/^https?:/i.test(l)){out.push({n:name||'کەناڵ '+(out.length+1),u:l});name=''}
+    }
+    if(!out.length)return say('هیچ کەناڵێک نەدۆزرایەوە.');
+    merge(out);
+  }
+  keep();draw();say(list.length+' کەناڵ هات.');
+};
+$('iget').onclick=async()=>{const u=$('iurl').value.trim();if(!u)return;say('چاوەڕێ بە…');
+  try{const r=await fetch(u);if(!r.ok)throw 0;read(await r.text(),u)}catch{say('❌ لینکەکە نەکرایەوە. فایلەکە دابگرە و لە خوارەوە هەڵیبژێرە.')}};
+$('ifile').onchange=async e=>{const f=e.target.files[0];if(f)read(await f.text(),'')};
+$('iq').oninput=draw;
+$('iclear').onclick=()=>{list=list.filter(x=>x.c);keep();draw()};
+$('ilist').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const x=list[b.dataset.k];play(x.u,x.n);ask(b.dataset.k)};
+draw();
+})();
+</script>
+</body>
 </html>

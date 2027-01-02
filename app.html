@@ -2,11 +2,11 @@
 <html lang="ckb" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-ver" content="19">
+<meta name="app-ver" content="20">
 <meta name="app-name" content="4.8">
 <meta name="app-notes" content="دیزاینی نوێی جوڵاو.">
-<script>(()=>{if(window.__boot)return;window.__boot=19;try{const s=localStorage.getItem('appHtml'),v=+((s&&s.match(/name="app-ver" content="(\d+)"/)||[])[1]||0);
-if(v>19){if(localStorage.getItem('appTry')){localStorage.removeItem('appHtml');localStorage.removeItem('appTry')}else{localStorage.setItem('appTry','1');window.__boot=v;document.write(s+'<plaintext style="display:none">')}}else if(s)localStorage.removeItem('appHtml')}catch(e){}})()</script>
+<script>(()=>{if(window.__boot)return;window.__boot=20;try{const s=localStorage.getItem('appHtml'),v=+((s&&s.match(/name="app-ver" content="(\d+)"/)||[])[1]||0);
+if(v>20){if(localStorage.getItem('appTry')){localStorage.removeItem('appHtml');localStorage.removeItem('appTry')}else{localStorage.setItem('appTry','1');window.__boot=v;document.write(s+'<plaintext style="display:none">')}}else if(s)localStorage.removeItem('appHtml')}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>وەستا طارق</title>
 <style>
@@ -298,6 +298,7 @@ html body.menu #menu button[data-yt]{grid-column:auto!important;width:auto!impor
 <div id="pub" class="hide"><input id="note" maxlength="200" data-p="ph"><button type="button" class="set" id="send"><span data-i="send"></span></button></div>
 <button type="button" class="set" id="ref"><i>🔄</i><span data-i="update">نوێکردنەوە</span></button>
 </article>
+<button type="button" class="set hide" id="impb"><i>➕</i><span>زیادکردنی کەناڵ</span></button>
 <section id="imp" class="hide"><b>📥 کەناڵەکانم (تەنها من دەیبینم)</b>
 <input id="iurl" type="url" dir="ltr" placeholder="لینکی لیستی m3u">
 <button type="button" class="on" id="iget">هێنانی کەناڵەکان</button>
@@ -310,6 +311,8 @@ html body.menu #menu button[data-yt]{grid-column:auto!important;width:auto!impor
 <div id="pics"></div>
 <input id="q" type="search" class="hide" placeholder="ناوی کەناڵ بنووسە…" aria-label="گەڕان" autocomplete="off">
 <div id="list"></div>
+<style>.set.hide{display:none}</style>
+<button type="button" class="set hide" id="accb"><i>👤</i><span>ئەژمێر</span></button>
 <p><button id="adm">ئەدمین</button> <small id="msg" role="status"></small></p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
@@ -326,7 +329,7 @@ const owner=location.hostname.split('.')[0],repo=location.pathname.split('/').fi
 const API=`https://api.github.com/repos/${owner}/${repo}`;
 let token='';try{token=localStorage.getItem('chToken')||''}catch{}
 let data={channels:[],videos:[]},tab=0,busy=false;
-let showAdm=false,taps=0,tapTimer;
+let impOpen=false,accOpen=false,showAdm=false,taps=0,tapTimer;
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const say=t=>$('msg').textContent=t;
 async function gh(path,method='GET',body){
@@ -499,11 +502,11 @@ function render(){
   $('home').classList.toggle('hide',!home);$('back').classList.toggle('hide',home);
   $('order').classList.add('hide');$('devs').classList.toggle('hide',h!=='devices'&&h!=='cards'&&!sub);
   document.querySelectorAll('.dev a').forEach(e=>e.classList.toggle('sel',e.hash==='#'+h));$('towerv').classList.toggle('hide',h!=='tower');
-  $('imp').classList.toggle('hide',!(token||showAdm)||h!=='settings');
+  const mine=(token||showAdm)&&h==='settings';$('impb').classList.toggle('hide',!mine);$('accb').classList.toggle('hide',!mine);$('imp').classList.toggle('hide',!mine||!impOpen);
   $('settings').classList.toggle('hide',h!=='settings');
   $('list').classList.toggle('hide',tab<0||tab===2);
   $('pub').classList.toggle('hide',!token);$('adm').textContent=token?t('logout'):t('admin');
-  $('adm').style.display=h==='settings'&&(token||showAdm)?'block':'none';
+  $('adm').style.display=mine&&accOpen?'block':'none';
   const pics=(data.pics||[]).filter(x=>x.sec===h);
   $('pics').innerHTML=pics.map(x=>`<article><b>${esc(x.n)}</b>${x.price?`<div>${t('cost')}: ${esc(x.price)}</div>`:''}${x.fq?`<div>تەرەدود: <bdi dir="ltr">${esc(x.fq)}</bdi></div>`:''}${x.pol?`<div>پۆلارایزەیشن: <bdi dir="ltr">${esc(x.pol)}</bdi></div>`:''}${x.sr?`<div>سیمبۆل ڕەیت: <bdi dir="ltr">${esc(x.sr)}</bdi></div>`:''}${x.note?`<div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(x.note)}</div>`:''}${media(x)}${sub?`<a href="tel:07504446998" style="display:block;margin-top:8px;padding:10px;border-radius:14px;background:#f2b134;color:#10222f;font-weight:700;text-decoration:none;text-align:center">${t('ord')} 📞</a>`:''}${delBtn(x)}</article>`).join('')||(h==='tvbox'||sub||tw?`<p>${t('empty')}</p>`:'');
   document.body.classList.toggle('chp',tab===0);document.body.classList.toggle('devp',h==='devices'||sub);$('chtop').classList.toggle('hide',tab!==0);
@@ -702,6 +705,7 @@ function askLogout(){
   $('an').onclick=()=>$('ask').remove();
   $('ay').onclick=()=>{$('ask').remove();token='';try{localStorage.removeItem('chToken')}catch{}say('');render()};
 }
+$('impb').onclick=()=>{impOpen=!impOpen;render()};$('accb').onclick=()=>{accOpen=!accOpen;if(!accOpen)$('tkbox')?.remove();render()};
 $('adm').onclick=()=>{
   if(token)return askLogout();
   if($('pw'))return $('pw').focus();
